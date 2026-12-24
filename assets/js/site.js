@@ -116,9 +116,9 @@
       const ox = (W - dw) * hx, oy = (H - dh) * 0.5;
       const bw = (IMG.x1 - IMG.x0) * dw, bh = (IMG.y1 - IMG.y0) * dh;
       const lx = IMG.x0 * dw + bw / 2, ly = IMG.y0 * dh + bh / 2; // building centre, in the image
-      const tw = narrow ? W * 0.9 : Math.min(W * 0.58, 1200);     // width it should read at
+      const tw = narrow ? W * 0.9 : Math.min(W * 0.58, H * 0.93, 1200); // width it should read at
       const tcx = narrow ? W * 0.5 : W * 0.43;
-      const tcy = narrow ? H * 0.42 : H * 0.52;
+      const tcy = narrow ? H * 0.42 : H * 0.44; // lifted to leave the headline a clear band below
       // give the drawing the whole cover-fitted frame, not a cropped window, so it can shrink whole
       sketch.style.left = ox + 'px';
       sketch.style.top = oy + 'px';
