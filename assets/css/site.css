@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- shared ---------- */
 main{position:relative;z-index:2;background:var(--paper)}
 /* marks everything after the intro, so the nav knows when to turn solid */
-.after-hero{position:absolute;left:0;top:calc(var(--stage) * 5);bottom:0;width:1px;pointer-events:none}
+.after-hero{position:absolute;left:0;top:calc(var(--stage) * 7.4);bottom:0;width:1px;pointer-events:none}
 .wrap{max-width:1360px;margin:0 auto}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.02vw,15px);font-weight:500;line-height:1.3;color:var(--ink)}
 .eyebrow::before{content:"";width:7px;height:7px;flex:none;background:currentColor}
@@ -192,7 +192,7 @@ main{position:relative;z-index:2;background:var(--paper)}
 /* ==========================================================================
    INTRO  (frames 1–5)
    ========================================================================== */
-.hero{position:relative;height:calc(var(--stage) * 6);background:var(--paper);--hx:50%;--pw:60vw;--px:43%;--py:52%}
+.hero{position:relative;height:calc(var(--stage) * 8.4);background:var(--paper);--hx:50%;--pw:60vw;--px:43%;--py:52%}
 .hero-pin{position:sticky;top:0;height:var(--stage);overflow:hidden;background:var(--ink-2)}
 .hero-stage{position:absolute;inset:0;overflow:hidden;background:var(--paper);transform-origin:50% 50%}
 .hero-paper,.hero-render-img,.hero-sketch,.hero-shade{position:absolute;inset:0}
@@ -258,6 +258,7 @@ main{position:relative;z-index:2;background:var(--paper)}
 .hero-dim{position:absolute;inset:0;z-index:20;background:#000;opacity:0;pointer-events:none}
 
 /* ---- the sequence, as a share of the section's scroll ----
+   Paced for reading: each caption stays fully on screen for most of a screen of scroll.
    Rules that keep it steady:
    - a wipe is two elements moving in opposite directions. Both animate
      transform and nothing else, with the same keyframes, so the browser
@@ -283,30 +284,31 @@ main{position:relative;z-index:2;background:var(--paper)}
 .hero-dim.sl{animation-name:h-dim}
 
 /* render: folds to the left half, leaves, then returns from the left over the drawing */
-@keyframes hr{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateX(-50%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%,60.8%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateX(0)}}
-@keyframes hr-in{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateX(50%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%,60.8%{transform:translateX(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateX(0)}}
-@keyframes h-title{0%,37.12%{opacity:1}37.2%,100%{opacity:0}}
-@keyframes h-plan{0%{transform:translateX(7%) scale(1.16);animation-timing-function:ease-out}16.8%,20.8%{transform:translateX(0%) scale(1.07);animation-timing-function:ease-out}38.4%,100%{transform:translateX(0%) scale(1)}}
+@keyframes hr{0%,2.97%{transform:translateX(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}15.14%,22.3%{transform:translateX(-50%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}35.14%,67.57%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}77.7%,100%{transform:translateX(0)}}
+@keyframes hr-in{0%,2.97%{transform:translateX(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}15.14%,22.3%{transform:translateX(50%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}35.14%,67.57%{transform:translateX(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}77.7%,100%{transform:translateX(0)}}
+/* the opening title lifts away on the first scroll, before the fold can cut through it */
+@keyframes h-title{0%{opacity:1;transform:translateY(0)}4.05%,100%{opacity:0;transform:translateY(-18px)}}
+@keyframes h-plan{0%,2.97%{transform:translateX(7%) scale(1.16);animation-timing-function:ease-out}15.14%,22.3%{transform:translateX(0%) scale(1.07);animation-timing-function:ease-out}36.49%,100%{transform:translateX(0%) scale(1)}}
 /* plan → drawing: the drawing's sheet slides in from the right over the plan.
    It waits with its blank right margin already in place, so there is no pop when it starts. */
-@keyframes hs{0%,37.6%{transform:translateX(80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.4%,100%{transform:translateX(0%)}}
-@keyframes hs-in{0%,37.6%{transform:translateX(-80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.4%,100%{transform:translateX(0%)}}
-@keyframes seam-x{0%,37.6%{transform:translateX(80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.4%,100%{transform:translateX(0%)}}
-@keyframes seam-o{0%,38.8%{opacity:0}40.4%,49.6%{opacity:.7}52%,100%{opacity:0}}
+@keyframes hs{0%,42.57%{transform:translateX(80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}55.41%,100%{transform:translateX(0%)}}
+@keyframes hs-in{0%,42.57%{transform:translateX(-80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}55.41%,100%{transform:translateX(0%)}}
+@keyframes seam-x{0%,42.57%{transform:translateX(80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}55.41%,100%{transform:translateX(0%)}}
+@keyframes seam-o{0%,43.38%{opacity:0}44.59%,52.16%{opacity:.7}53.78%,100%{opacity:0}}
 /* the drawing is held at reading size (script supplies the numbers), then grows into place */
-@keyframes h-sketch{0%,55.2%{transform:translate(var(--sk-x,0px),var(--sk-y,0px)) scale(var(--sk-k,1));animation-timing-function:cubic-bezier(.4,.25,.6,.75)}62.4%,100%{transform:translate(0px,0px) scale(1)}}
-@keyframes cap-2{0%,8%{opacity:0;transform:translateY(22px)}12%,25.2%{opacity:1;transform:translateY(0)}27.6%,100%{opacity:0;transform:translateY(-16px)}}
-@keyframes cap-3{0%,28.4%{opacity:0;transform:translateY(22px)}32.4%,43.6%{opacity:1;transform:translateY(0)}46%,100%{opacity:0;transform:translateY(-16px)}}
-@keyframes cap-4{0%,46.8%{opacity:0;transform:translateY(22px)}50.4%,55.6%{opacity:1;transform:translateY(0)}57.6%,100%{opacity:0;transform:translateY(-16px)}}
-@keyframes h-end{0%,71.2%{opacity:0;transform:translateY(26px)}75.2%,100%{opacity:1;transform:translateY(0)}}
-@keyframes h-end-v{0%,71.12%{visibility:hidden}71.2%,100%{visibility:visible}}
+@keyframes h-sketch{0%,62.43%{transform:translate(var(--sk-x,0px),var(--sk-y,0px)) scale(var(--sk-k,1));animation-timing-function:cubic-bezier(.4,.25,.6,.75)}69.19%,100%{transform:translate(0px,0px) scale(1)}}
+@keyframes cap-2{0%,8.38%{opacity:0;transform:translateY(22px)}12.43%,23.24%{opacity:1;transform:translateY(0)}26.76%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes cap-3{0%,28.92%{opacity:0;transform:translateY(22px)}32.97%,43.51%{opacity:1;transform:translateY(0)}47.03%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes cap-4{0%,48.92%{opacity:0;transform:translateY(22px)}52.97%,62.43%{opacity:1;transform:translateY(0)}65.95%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes h-end{0%,73.51%{opacity:0;transform:translateY(26px)}77.57%,100%{opacity:1;transform:translateY(0)}}
+@keyframes h-end-v{0%,73.38%{visibility:hidden}73.51%,100%{visibility:visible}}
 /* the counter rolls to the next number rather than snapping */
-@keyframes h-count{0%,7.6%{transform:translateY(0);animation-timing-function:ease-in-out}9.6%,28%{transform:translateY(-20%);animation-timing-function:ease-in-out}30%,46.4%{transform:translateY(-40%);animation-timing-function:ease-in-out}48.4%,70.8%{transform:translateY(-60%);animation-timing-function:ease-in-out}72.8%,100%{transform:translateY(-80%)}}
-@keyframes h-hint{0%{opacity:1}2%,100%{opacity:0}}
+@keyframes h-count{0%,8.38%{transform:translateY(0);animation-timing-function:ease-in-out}10%,28.92%{transform:translateY(-20%);animation-timing-function:ease-in-out}30.54%,48.92%{transform:translateY(-40%);animation-timing-function:ease-in-out}50.54%,73.51%{transform:translateY(-60%);animation-timing-function:ease-in-out}75.14%,100%{transform:translateY(-80%)}}
+@keyframes h-hint{0%{opacity:1}1.62%,100%{opacity:0}}
 /* the next section slides over while the image falls back */
-@keyframes h-recede{0%,80%{transform:translateY(0%) scale(1)}100%{transform:translateY(-2.5%) scale(.93)}}
-@keyframes h-recede-r{0%,80%{border-radius:0px}100%{border-radius:30px}}
-@keyframes h-dim{0%,80%{opacity:0}100%{opacity:.5}}
+@keyframes h-recede{0%,86.49%{transform:translateY(0%) scale(1)}100%{transform:translateY(-2.5%) scale(.93)}}
+@keyframes h-recede-r{0%,86.49%{border-radius:0px}100%{border-radius:30px}}
+@keyframes h-dim{0%,86.49%{opacity:0}100%{opacity:.5}}
 
 /* phones, and tall narrow screens such as a tablet held upright: the fold is top over bottom */
 @media (max-width:800px),(max-aspect-ratio:4/5){
@@ -332,12 +334,12 @@ main{position:relative;z-index:2;background:var(--paper)}
   .hs.sl{animation-name:hs-n}
   .hs-in.sl{animation-name:hs-in-n}
 }
-@keyframes hr-n{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateY(-52%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%,60.8%{transform:translateY(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateY(0)}}
-@keyframes hr-in-n{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateY(45%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%{transform:translateY(86%);animation-timing-function:linear}46.4%,60.8%{transform:translateY(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateY(0)}}
-@keyframes h-plan-n{0%{transform:translateY(26%) scale(1.12);animation-timing-function:ease-out}16.8%,20.8%{transform:translateY(18%) scale(1.06);animation-timing-function:ease-in-out}36.8%,100%{transform:translateY(0%) scale(1)}}
-@keyframes hs-n{0%,38.4%{transform:translateX(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}52.8%,100%{transform:translateX(0%)}}
-@keyframes hs-in-n{0%,38.4%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}52.8%,100%{transform:translateX(0%)}}
-@keyframes h-meta-n{0%,2%{color:#fff}3.2%,71.2%{color:#131313}72.4%,100%{color:#fff}}
+@keyframes hr-n{0%,2.97%{transform:translateY(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}15.14%,22.3%{transform:translateY(-52%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}35.14%,67.57%{transform:translateY(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}77.7%,100%{transform:translateY(0)}}
+@keyframes hr-in-n{0%,2.97%{transform:translateY(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}15.14%,22.3%{transform:translateY(45%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}35.14%{transform:translateY(86%);animation-timing-function:linear}43.24%,67.57%{transform:translateY(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}77.7%,100%{transform:translateY(0)}}
+@keyframes h-plan-n{0%,2.97%{transform:translateY(26%) scale(1.12);animation-timing-function:ease-out}15.14%,22.3%{transform:translateY(18%) scale(1.06);animation-timing-function:ease-in-out}35.14%,100%{transform:translateY(0%) scale(1)}}
+@keyframes hs-n{0%,43.24%{transform:translateX(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.05%,100%{transform:translateX(0%)}}
+@keyframes hs-in-n{0%,43.24%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.05%,100%{transform:translateX(0%)}}
+@keyframes h-meta-n{0%,3.78%{color:#fff}4.86%,76.08%{color:#131313}77.16%,100%{color:#fff}}
 
 /* ==========================================================================
    PROBLEM → SOLUTION  (frames 6–10)
@@ -364,26 +366,23 @@ main{position:relative;z-index:2;background:var(--paper)}
 .ps-un{width:var(--un-w,auto);transition:width .85s var(--ease-io) .2s}
 .ps-un>span{display:inline-block;transition:transform .55s cubic-bezier(.6,0,.85,.3)}
 .ps-is{width:0;transition:width .85s var(--ease-io) .2s}
-.ps-is em{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.01em;padding-right:.06em;transform:translateY(110%);transition:transform .95s var(--ease) .32s}
+/* a plain "is", in the same weight as the line above it: the emphasis sits on SEEN */
+.ps-is-w{display:inline-block;font-weight:500;text-transform:none;letter-spacing:-.045em;transform:translateY(110%);transition:transform .95s var(--ease) .32s}
 .ps-comma{transition:opacity .3s}
-.ps-dot{color:var(--coral);opacity:0;transition:opacity .35s .9s}
-.ps-para{max-width:35em;font-size:clamp(15px,1.16vw,18px);line-height:1.72;color:var(--muted)}
-.ps-para-d{position:absolute;left:0;top:100%;margin-top:clamp(18px,3.2vh,36px);opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease) .6s,transform 1.1s var(--ease) .6s}
-.ps-para-m{display:none}
+.ps-para{max-width:23em;font-weight:500;font-size:clamp(19px,1.7vw,29px);letter-spacing:-.022em;line-height:1.42;color:var(--ink)}
 
 /* UNSEEN → is SEEN. */
 .ps.is-solved .ps-slot-a{transform:translateY(-260%);opacity:0}
 .ps.is-solved .ps-slot-b{transform:none}
-.ps.is-solved .ps-eb-b,.ps.is-solved .ps-para-d{opacity:1;transform:none}
+.ps.is-solved .ps-eb-b{opacity:1;transform:none}
 .ps.is-solved .ps-comma{opacity:0}
 .ps.is-solved .ps-un{width:0}
 .ps.is-solved .ps-un>span{transform:translateY(-112%)}
 .ps.is-solved .ps-is{width:var(--is-w,auto)}
-.ps.is-solved .ps-is em{transform:none}
-.ps.is-solved .ps-dot{opacity:1}
+.ps.is-solved .ps-is-w{transform:none}
 
-.ps-right{padding-bottom:clamp(90px,18vh,200px)}
-.ps-cards{padding-top:var(--stick);padding-bottom:30vh}
+.ps-right{padding-bottom:0}
+.ps-cards{padding-top:var(--stick);padding-bottom:8vh}
 .pcard{position:sticky;top:var(--stick);height:var(--ch);margin-left:auto;width:min(100%,calc(var(--ch) * .78))}
 .pcard + .pcard{margin-top:12vh}
 .pcard:nth-child(2){top:calc(var(--stick) + 14px)}
@@ -407,7 +406,10 @@ main{position:relative;z-index:2;background:var(--paper)}
 @keyframes card-under{from{scale:1}to{scale:.955}}
 @keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
 
-.ps-solution{scroll-margin-top:24vh}
+/* after the cards, the right column takes two steps, a screen each, while the heading holds:
+   first who we are, then what that changes */
+.ps-step{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:calc(var(--navh) + 3vh) 0 5vh}
+.ps-step-imagine{min-height:94vh}
 .imagine{margin-top:clamp(14px,2.4vh,26px);border-top:1px solid var(--line)}
 .imagine li{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(16px,2vw,30px);align-items:baseline;padding:clamp(22px,4.4vh,46px) 0;border-bottom:1px solid var(--line)}
 .im-n{font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -424,15 +426,16 @@ main{position:relative;z-index:2;background:var(--paper)}
   .ps-seen{font-size:1.3em}
   .ps-slot{height:30px}
   .ps-slot-b{font-size:clamp(19px,5.6vw,26px)}
-  .ps-para-d{display:none}
-  .ps-para-m{display:block;margin-bottom:clamp(34px,6vh,52px)}
+  .ps-right{padding-bottom:clamp(60px,10vh,110px)}
+  .ps-step,.ps-step-imagine{min-height:0;padding:0}
+  .ps-step-para{padding-bottom:clamp(44px,8vh,72px);scroll-margin-top:calc(var(--mh) + 24px)}
+  .ps-para{max-width:none;font-size:clamp(18px,5.1vw,23px)}
   .ps-cards{padding-top:10px;padding-bottom:22vh}
   .pcard{width:100%}
   .pcard + .pcard{margin-top:14vh}
   .pcard:nth-child(2){top:calc(var(--stick) + 10px)}
   .pcard:nth-child(3){top:calc(var(--stick) + 20px)}
   .pcard-t{font-size:clamp(19px,5.4vw,24px)}
-  .ps-solution{scroll-margin-top:calc(var(--mh) + 24px)}
   .imagine p{font-size:clamp(21px,5.9vw,27px)}
 }
 /* short, wide screens (a phone held sideways) */
@@ -440,8 +443,10 @@ main{position:relative;z-index:2;background:var(--paper)}
   .ps{--ch:84vh}
   .ps-title{font-size:clamp(36px,5.2vw,68px)}
   .pcard-t{font-size:16px}
-  .ps-para-d{display:none}
-  .ps-para-m{display:block;margin-bottom:28px}
+  .ps-para{font-size:17px}
+  .ps-step,.ps-step-imagine{min-height:100vh}
+  .imagine li{padding:14px 0}
+  .imagine p{font-size:19px}
 }
 
 /* ==========================================================================
@@ -485,33 +490,22 @@ main{position:relative;z-index:2;background:var(--paper)}
 /* the dark sheet widens as it arrives */
 .sda .work{animation:work-open linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
 @keyframes work-open{from{clip-path:inset(0 4.5% 0 4.5% round 40px)}to{clip-path:inset(0 0% 0 0% round 40px)}}
-/* first pieces rise as the reel comes into view */
-.io .reel-group[data-g="0"]>*{opacity:0;transform:translateY(70px);transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
-.io .work.in .reel-group[data-g="0"]>*{opacity:1;transform:none}
-.io .reel-group[data-g="0"]>:nth-child(2){transition-delay:.08s}
-.io .reel-group[data-g="0"]>:nth-child(3){transition-delay:.16s}
-.io .reel-group[data-g="0"]>:nth-child(4){transition-delay:.24s}
-.io .reel-group[data-g="0"]>:nth-child(5){transition-delay:.32s}
+/* the pieces rise as the reel comes into view */
+.io .reel-item{transition:opacity 1s var(--ease),translate 1.3s var(--ease)}
+.io .work:not(.in) .reel-item{opacity:0;translate:0 70px}
+.io .reel-group:nth-child(2) .reel-item{transition-delay:.09s}
+.io .reel-group:nth-child(3) .reel-item{transition-delay:.18s}
 .work .eyebrow{color:#fff}
 .work-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-.work-head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:calc(var(--navh) + clamp(14px,3vh,34px)) var(--pad) 0}
-.work-index{display:flex;gap:clamp(18px,2.6vw,44px);font-size:clamp(13px,1.02vw,15px);font-weight:500;color:rgba(255,255,255,.36)}
-.work-index li{transition:color .5s var(--ease)}
-.work-index li span{font-variant-numeric:tabular-nums;margin-right:6px;opacity:.7}
-.work-index li.is-on{color:#fff}
+.work-head{flex:none;padding:calc(var(--navh) + clamp(14px,3vh,34px)) var(--pad) 0}
 
 .reel{flex:1;min-height:0;display:flex;align-items:center;outline-offset:-6px}
-.reel-track{display:flex;flex:none;width:max-content;align-items:center;height:100%;padding:0 var(--pad);gap:clamp(16px,2.1vw,34px);will-change:transform}
+.reel-track{display:flex;flex:none;width:max-content;align-items:center;height:100%;padding:0 var(--pad);gap:clamp(26px,3.4vw,58px);will-change:transform}
 .reel-track.sl{animation-name:reel}
 .reel-bar i.sl{animation-name:bar}
 @keyframes reel{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw - var(--sbw,0px)))}}
 @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .reel-group{display:flex;align-items:center;height:100%;gap:inherit;flex:none}
-.reel-group + .reel-group{margin-left:clamp(50px,9vw,170px)}
-.reel-title{flex:none;width:clamp(210px,21vw,340px);padding-right:clamp(10px,2vw,36px)}
-.reel-n{display:block;font-size:13px;font-weight:500;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
-.reel-title h3{margin-top:14px;font-weight:600;font-size:clamp(30px,3.5vw,58px);letter-spacing:-.04em;line-height:1.04}
-.reel-title p{margin-top:clamp(14px,2.2vh,22px);font-size:clamp(13px,1vw,15px);line-height:1.6;color:rgba(255,255,255,.56)}
 
 .reel-item{position:relative;top:-2.2vh;flex:none;height:var(--rh)}
 .reel-item.r-low{top:2.6vh}
@@ -523,6 +517,21 @@ main{position:relative;z-index:2;background:var(--paper)}
 .reel-item img,.reel-item video{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
 @media (hover:hover){.reel-open:hover img,.reel-open:hover video{transform:scale(1.035)}}
 .is-video .reel-open::after{content:"";position:absolute;left:14px;bottom:14px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
+/* one cover for a whole carousel: a deck showing behind it, a counter on it.
+   The slides cross-fade in place on hover; a click opens all of them. */
+.is-stack::before,.is-stack::after{content:"";position:absolute;inset:0;z-index:0;border-radius:clamp(8px,.9vw,14px);transition:transform .7s var(--ease)}
+.is-stack::before{background:#272727;transform:translateX(24px) scaleY(.86)}
+.is-stack::after{background:#383838;transform:translateX(12px) scaleY(.93)}
+.is-stack .reel-open{z-index:1}
+.is-stack img{position:absolute;inset:0;opacity:0;transition:opacity .55s var(--ease),transform 1.1s var(--ease)}
+.is-stack img.is-on{opacity:1}
+.stack-ui{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:9px;padding:7px 12px 7px 11px;border-radius:999px;background:rgba(19,19,19,.8);color:#fff;font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.stack-ui b{font-weight:600}
+.stack-ui::before{content:"";width:9px;height:9px;margin-top:3px;border-radius:2px;background:currentColor;box-shadow:3px -3px 0 0 rgba(255,255,255,.45)}
+@media (hover:hover){
+  .is-stack:hover::before{transform:translateX(36px) scaleY(.86)}
+  .is-stack:hover::after{transform:translateX(18px) scaleY(.93)}
+}
 .reel-item figcaption{position:absolute;left:2px;top:calc(100% + 12px);font-size:13px;font-weight:500;white-space:nowrap;color:rgba(255,255,255,.86)}
 .reel-item figcaption i{font-style:normal;font-weight:400;margin-left:8px;color:rgba(255,255,255,.42)}
 
@@ -548,13 +557,12 @@ main{position:relative;z-index:2;background:var(--paper)}
   .reel-bar i.sl{animation:none}
   .work-pin{position:static;height:auto;display:block;padding:clamp(60px,10vh,90px) 0 clamp(50px,8vh,80px)}
   .work-head{padding:0 var(--pad)}
-  .work-index{display:none}
   .reel{display:block;margin-top:26px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
   .reel::-webkit-scrollbar{display:none}
   .reel-track{height:auto;width:max-content;align-items:flex-start;gap:14px;padding:8px var(--pad) 44px}
   .reel-group{height:auto;align-items:flex-start}
-  .reel-group + .reel-group{margin-left:22px}
-  .reel-title{width:62vw;align-self:center;scroll-snap-align:center}
+  .is-stack::before{transform:translateX(14px) scaleY(.86)}
+  .is-stack::after{transform:translateX(7px) scaleY(.93)}
   .reel-item,.reel-item.r-low{top:0;height:auto;width:var(--rw);scroll-snap-align:center}
   .r-916{width:62vw}
   .r-ga{width:86vw;height:auto;align-self:center}
@@ -728,8 +736,8 @@ html:not(.sda) .steps-wrap.in .step .step-dot{background:var(--ink);transform:sc
 :is(.static,html:not(.js)) .ps-above{position:static;padding-bottom:14px}
 :is(.static,html:not(.js)) .ps-slot{height:auto;overflow:visible}
 :is(.static,html:not(.js)) .ps-slot-a{position:static}
-:is(.static,html:not(.js)) :is(.ps-eb-b,.ps-slot-b,.ps-is,.ps-dot,.ps-para-d){display:none}
-:is(.static,html:not(.js)) .ps-para-m{display:block;margin-bottom:clamp(34px,6vh,52px)}
+:is(.static,html:not(.js)) :is(.ps-eb-b,.ps-slot-b,.ps-is){display:none}
+:is(.static,html:not(.js)) :is(.ps-step,.ps-step-imagine){min-height:0;padding:0 0 clamp(34px,6vh,52px)}
 :is(.static,html:not(.js)) .ps-cards{padding-bottom:6vh}
 :is(.static,html:not(.js)) .pcard{position:relative;top:auto!important}
 :is(.static,html:not(.js)) .pcard + .pcard{margin-top:20px}
@@ -738,7 +746,6 @@ html:not(.sda) .steps-wrap.in .step .step-dot{background:var(--ink);transform:sc
 :is(.static,html:not(.js)) .work{height:auto!important;animation:none}
 :is(.static,html:not(.js)) .work-pin{position:static;height:auto;display:block;padding:clamp(70px,12vh,120px) 0}
 :is(.static,html:not(.js)) .work-head{padding-top:0}
-:is(.static,html:not(.js)) .work-index{display:none}
 :is(.static,html:not(.js)) .reel{display:block;margin-top:30px;overflow-x:auto}
 :is(.static,html:not(.js)) .reel-track{width:max-content;padding-bottom:50px}
 :is(.static,html:not(.js)) .reel-item{height:min(60vh,560px)}
