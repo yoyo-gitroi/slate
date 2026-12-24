@@ -19,7 +19,7 @@
       imagesrcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2688.webp 2688w"
       imagesizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>(function(d){d.classList.add('js','is-loading');setTimeout(function(){d.classList.add('is-ready');d.classList.remove('is-loading')},4500)})(document.documentElement);</script>
+<script>(function(d){d.classList.add('js','is-loading');if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&!/[?&]nosda/.test(location.search))d.classList.add('sda');setTimeout(function(){d.classList.add('is-ready');d.classList.remove('is-loading')},4500)})(document.documentElement);</script>
 </head>
 <body>
 
@@ -56,87 +56,76 @@
 </div>
 
 <main id="main">
+<div class="after-hero" aria-hidden="true"></div>
 
 <!-- ============ INTRO — frames 1–5 ============
-     Each frame is a block whose content is pinned to the screen. Scrolling
-     moves only the blocks' edges, so every frame is wiped in by the one
-     below it, one to one with the scroll. No script involved. -->
-<section class="hero" id="top" aria-label="Introduction">
+     One pinned stage. The motion is written as keyframes against how far
+     this section has scrolled (class "sl", see site.css), so the browser
+     itself ties it to the scroll: the render folds in half sideways, leaves,
+     the plan becomes the drawing, and the drawing becomes the building. -->
+<section class="hero" id="top" aria-label="Introduction" data-sl="contain">
+  <div class="hero-pin">
+    <div class="hero-stage sl">
 
-  <div class="hf hf-1">
-    <div class="hf-fix">
-      <div class="hf-render"><picture>
-          <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
-          <img src="assets/img/hero-1920.jpg" alt="A concrete house standing alone in an open field of grass under an overcast sky." width="2688" height="1512" decoding="async" fetchpriority="high">
-        </picture></div>
-      <div class="hf-shade"></div>
-      <h1 class="hero-title">
-        <span class="ht-sm"><span>We bring you</span></span>
-        <span class="ht-lg"><span>Visibility</span></span>
-      </h1>
-      <p class="hf-meta" aria-hidden="true"><span class="hf-count"><b>01</b><i></i>05</span><span class="hf-scroll">Scroll<i></i></span></p>
-    </div>
-  </div>
-
-  <div class="hf hf-2">
-    <div class="hf-fix">
-      <div class="hf-render"><picture>
-          <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
-          <img src="assets/img/hero-1920.jpg" alt="" width="2688" height="1512" decoding="async">
-        </picture></div>
-      <div class="hf-paper">
-        <div class="hf-plan"><picture>
-            <source type="image/webp" srcset="assets/img/plan-1000.webp 1000w, assets/img/plan-1600.webp 1600w, assets/img/plan-2400.webp 2400w" sizes="(max-width: 800px) 112vw, 60vw">
-            <img src="assets/img/plan-1600.jpg" alt="Top view of the same house, rendered in black and white with long shadows." width="2400" height="1273" decoding="async">
-          </picture></div>
-        <p class="cap"><span>We speak</span><b class="up">Architecture</b></p>
+      <!-- paper: plan, then sketch -->
+      <div class="hero-paper">
+        <div class="wipe hp sl"><div class="wipe-in hp-in sl">
+          <div class="hero-plan"><div class="hero-plan-in sl">
+            <picture>
+              <source type="image/webp" srcset="assets/img/plan-1000.webp 1000w, assets/img/plan-1600.webp 1600w, assets/img/plan-2400.webp 2400w" sizes="(max-width: 800px) 112vw, 60vw">
+              <img src="assets/img/plan-1600.jpg" alt="Top view of the same house, rendered in black and white with long shadows." width="2400" height="1273" decoding="async">
+            </picture>
+          </div></div>
+        </div></div>
+        <div class="wipe hs sl"><div class="wipe-in hs-in sl">
+          <div class="hero-sketch sl">
+            <picture>
+              <source type="image/webp" srcset="assets/img/sketch-1280.webp 1280w, assets/img/sketch-1920.webp 1920w, assets/img/sketch-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
+              <img src="assets/img/sketch-1920.jpg" alt="Hand-drawn ink elevation of the same house." width="2688" height="1512" decoding="async">
+            </picture>
+          </div>
+        </div></div>
       </div>
-      <p class="hf-meta" aria-hidden="true"><span class="hf-count"><b>02</b><i></i>05</span></p>
-    </div>
-  </div>
 
-  <div class="hf hf-3">
-    <div class="hf-fix">
-      <div class="hf-paper">
-        <div class="hf-plan"><picture>
-            <source type="image/webp" srcset="assets/img/plan-1000.webp 1000w, assets/img/plan-1600.webp 1600w, assets/img/plan-2400.webp 2400w" sizes="(max-width: 800px) 112vw, 60vw">
-            <img src="assets/img/plan-1600.jpg" alt="" width="2400" height="1273" decoding="async">
-          </picture></div>
-        <p class="cap"><span>We build your</span><b>Digital Presence</b></p>
+      <!-- render: folds to half, leaves, and returns over the drawing -->
+      <div class="wipe hr sl"><div class="wipe-in hr-in sl">
+        <div class="hero-render-img">
+          <picture>
+            <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
+            <img src="assets/img/hero-1920.jpg" alt="A concrete house standing alone in an open field of grass under an overcast sky." width="2688" height="1512" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="hero-shade"></div>
+        <h1 class="hero-title sl">
+          <span class="ht-sm"><span>We bring you</span></span>
+          <span class="ht-lg"><span>Visibility</span></span>
+        </h1>
+      </div></div>
+
+      <div class="hero-seam sl" aria-hidden="true"></div>
+
+      <!-- captions, frames 2–4 -->
+      <div class="hero-caps">
+        <p class="cap cap-2 sl"><span>We speak</span><b class="up">Architecture</b></p>
+        <p class="cap cap-3 sl"><span>We build your</span><b>Digital Presence</b></p>
+        <p class="cap cap-4 sl"><span>While you focus</span><span class="cap-big">On <b>Designing</b></span></p>
       </div>
-      <p class="hf-meta is-ink" aria-hidden="true"><span class="hf-count"><b>03</b><i></i>05</span></p>
-    </div>
-  </div>
 
-  <div class="hf hf-4">
-    <div class="hf-fix">
-      <div class="hf-paper">
-        <div class="hf-sketch"><picture>
-          <source type="image/webp" srcset="assets/img/sketch-1280.webp 1280w, assets/img/sketch-1920.webp 1920w, assets/img/sketch-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
-          <img src="assets/img/sketch-1920.jpg" alt="Hand-drawn ink elevation of the same house." width="2688" height="1512" decoding="async">
-        </picture></div>
-        <p class="cap cap-low"><span>While you focus</span><span class="cap-big">On <b>Designing</b></span></p>
-      </div>
-      <p class="hf-meta is-ink" aria-hidden="true"><span class="hf-count"><b>04</b><i></i>05</span></p>
-    </div>
-  </div>
-
-  <div class="hf hf-5">
-    <div class="hf-fix">
-      <div class="hf-render"><picture>
-          <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
-          <img src="assets/img/hero-1920.jpg" alt="" width="2688" height="1512" decoding="async">
-        </picture></div>
-      <div class="hf-shade"></div>
-      <div class="hero-end">
+      <!-- frame 5 -->
+      <div class="hero-end sl">
         <p class="he-sm">Because</p>
         <p class="he-lg">Visibility Is Recognition</p>
         <p class="he-cta"><a class="bracket" href="#contact">[ Book a call ]</a></p>
       </div>
-      <p class="hf-meta" aria-hidden="true"><span class="hf-count"><b>05</b><i></i>05</span></p>
+
+      <div class="hero-meta sl" aria-hidden="true">
+        <span class="hero-count"><b><i class="sl">01<br>02<br>03<br>04<br>05</i></b><em></em>05</span>
+        <span class="hero-scroll sl">Scroll<i></i></span>
+      </div>
+
+      <div class="hero-dim sl" aria-hidden="true"></div>
     </div>
   </div>
-
 </section>
 
 <!-- ============ PROBLEM → SOLUTION — frames 6–10 ============ -->
@@ -234,63 +223,67 @@
 </section>
 
 <!-- ============ WORK — frame 13 ============ -->
-<section class="work" id="work">
-  <header class="work-head">
-    <p class="eyebrow" data-reveal>Selected work</p>
-  </header>
+<section class="work" id="work" data-sl="contain">
+  <div class="work-pin">
+    <header class="work-head">
+      <p class="eyebrow" data-reveal>Selected work</p>
+      <ol class="work-index" aria-hidden="true">
+        <li class="is-on" data-g="0"><span>01</span> JSA&amp;D</li>
+        <li data-g="1"><span>02</span> Rohit Jain Design Studio</li>
+        <li data-g="2"><span>03</span> Visualizations</li>
+      </ol>
+    </header>
 
-  <article class="proj">
-    <div class="proj-info" data-reveal>
-      <span class="proj-n">01</span>
-      <h3>JSA&amp;D</h3>
-      <p>Social media carousel<br>Vaastu + Contemporary Design</p>
-      <div class="proj-ctrl">
-          <button type="button" class="rail-prev" aria-label="Previous"></button>
-          <button type="button" class="rail-next" aria-label="Next"></button>
-          <span class="proj-count" aria-hidden="true"></span>
+    <div class="reel" tabindex="0" aria-label="Selected work, scroll sideways">
+      <div class="reel-track sl">
+
+        <div class="reel-group" data-g="0">
+          <div class="reel-title">
+            <span class="reel-n">01</span>
+            <h3>JSA&amp;D</h3>
+            <p>Social media carousel<br>Vaastu + Contemporary Design</p>
+          </div>
+          <figure class="reel-item r-45"><button type="button" class="reel-open" aria-label="Open slide 1 of 7"><img loading="lazy" decoding="async" src="assets/img/work/jsad-1.webp" srcset="assets/img/work/jsad-1-720.webp 720w, assets/img/work/jsad-1.webp 1080w" sizes="(max-width: 800px) 72vw, 50vh" alt="JSA&amp;D carousel cover: Vaastu + Contemporary Design does not mean Compromise, over a bedroom render." width="1080" height="1350"></button></figure>
+          <figure class="reel-item r-45 r-low"><button type="button" class="reel-open" aria-label="Open slide 2 of 7"><img loading="lazy" decoding="async" src="assets/img/work/jsad-2.webp" srcset="assets/img/work/jsad-2-720.webp 720w, assets/img/work/jsad-2.webp 1080w" sizes="(max-width: 800px) 72vw, 50vh" alt="Carousel slide: Clients often come to us feeling like they have to choose between their family's traditional beliefs and their personal aesthetic." width="1080" height="1350"></button></figure>
+          <figure class="reel-item r-45"><button type="button" class="reel-open" aria-label="Open slide 3 of 7"><img loading="lazy" decoding="async" src="assets/img/work/jsad-3.webp" srcset="assets/img/work/jsad-3-720.webp 720w, assets/img/work/jsad-3.webp 1080w" sizes="(max-width: 800px) 72vw, 50vh" alt="Carousel slide: But here's our secret: good design thinking does not compromise." width="1080" height="1350"></button></figure>
+          <figure class="reel-item r-45 r-low"><button type="button" class="reel-open" aria-label="Open slide 4 of 7"><img loading="lazy" decoding="async" src="assets/img/work/jsad-4.webp" srcset="assets/img/work/jsad-4-720.webp 720w, assets/img/work/jsad-4.webp 1080w" sizes="(max-width: 800px) 72vw, 50vh" alt="Carousel slide: When you share your lifestyle goals and family requirements with us, Vaastu isn't a rigid checklist we force into the layout." width="1080" height="1350"></button></figure>
+          <figure class="reel-item r-45"><button type="button" class="reel-open" aria-label="Open slide 5 of 7"><img loading="lazy" decoding="async" src="assets/img/work/jsad-5.webp" srcset="assets/img/work/jsad-5-720.webp 720w, assets/img/work/jsad-5.webp 1080w" sizes="(max-width: 800px) 72vw, 50vh" alt="Carousel slide: We treat it as a framework for smart zoning, intuitive flow and spatial harmony, above a floor plan drawing." width="1080" height="1350"></button></figure>
+          <figure class="reel-item r-45 r-low"><button type="button" class="reel-open" aria-label="Open slide 6 of 7"><img loading="lazy" decoding="async" src="assets/img/work/jsad-6.webp" srcset="assets/img/work/jsad-6-720.webp 720w, assets/img/work/jsad-6.webp 1080w" sizes="(max-width: 800px) 72vw, 50vh" alt="Carousel slide: A common myth? Vaastu requires unnecessary demolition, rigid rules, or religious objects. This is not what we do." width="1080" height="1350"></button></figure>
+          <figure class="reel-item r-45"><button type="button" class="reel-open" aria-label="Open slide 7 of 7"><img loading="lazy" decoding="async" src="assets/img/work/jsad-7.webp" srcset="assets/img/work/jsad-7-720.webp 720w, assets/img/work/jsad-7.webp 1080w" sizes="(max-width: 800px) 72vw, 50vh" alt="Carousel slide: We create contemporary spaces that feel grounded, peaceful, and balanced. No compromise." width="1080" height="1350"></button></figure>
         </div>
-    </div>
-    <div class="rail" tabindex="0" aria-label="JSA&amp;D carousel, 7 slides, scroll sideways">
-          <figure class="rail-item r-45"><button type="button" class="rail-open" aria-label="Open slide 1 of 7"><img src="assets/img/work/jsad-1.webp" srcset="assets/img/work/jsad-1-720.webp 720w, assets/img/work/jsad-1.webp 1080w" sizes="(max-width: 800px) 74vw, 52vh" alt="JSA&amp;D carousel cover: Vaastu + Contemporary Design does not mean Compromise, over a bedroom render." width="1080" height="1350" loading="lazy" decoding="async"></button></figure>
-          <figure class="rail-item r-45"><button type="button" class="rail-open" aria-label="Open slide 2 of 7"><img src="assets/img/work/jsad-2.webp" srcset="assets/img/work/jsad-2-720.webp 720w, assets/img/work/jsad-2.webp 1080w" sizes="(max-width: 800px) 74vw, 52vh" alt="Carousel slide: Clients often come to us feeling like they have to choose between their family's traditional beliefs and their personal aesthetic." width="1080" height="1350" loading="lazy" decoding="async"></button></figure>
-          <figure class="rail-item r-45"><button type="button" class="rail-open" aria-label="Open slide 3 of 7"><img src="assets/img/work/jsad-3.webp" srcset="assets/img/work/jsad-3-720.webp 720w, assets/img/work/jsad-3.webp 1080w" sizes="(max-width: 800px) 74vw, 52vh" alt="Carousel slide: But here's our secret: good design thinking does not compromise." width="1080" height="1350" loading="lazy" decoding="async"></button></figure>
-          <figure class="rail-item r-45"><button type="button" class="rail-open" aria-label="Open slide 4 of 7"><img src="assets/img/work/jsad-4.webp" srcset="assets/img/work/jsad-4-720.webp 720w, assets/img/work/jsad-4.webp 1080w" sizes="(max-width: 800px) 74vw, 52vh" alt="Carousel slide: When you share your lifestyle goals and family requirements with us, Vaastu isn't a rigid checklist we force into the layout." width="1080" height="1350" loading="lazy" decoding="async"></button></figure>
-          <figure class="rail-item r-45"><button type="button" class="rail-open" aria-label="Open slide 5 of 7"><img src="assets/img/work/jsad-5.webp" srcset="assets/img/work/jsad-5-720.webp 720w, assets/img/work/jsad-5.webp 1080w" sizes="(max-width: 800px) 74vw, 52vh" alt="Carousel slide: We treat it as a framework for smart zoning, intuitive flow and spatial harmony, above a floor plan drawing." width="1080" height="1350" loading="lazy" decoding="async"></button></figure>
-          <figure class="rail-item r-45"><button type="button" class="rail-open" aria-label="Open slide 6 of 7"><img src="assets/img/work/jsad-6.webp" srcset="assets/img/work/jsad-6-720.webp 720w, assets/img/work/jsad-6.webp 1080w" sizes="(max-width: 800px) 74vw, 52vh" alt="Carousel slide: A common myth? Vaastu requires unnecessary demolition, rigid rules, or religious objects. This is not what we do." width="1080" height="1350" loading="lazy" decoding="async"></button></figure>
-          <figure class="rail-item r-45"><button type="button" class="rail-open" aria-label="Open slide 7 of 7"><img src="assets/img/work/jsad-7.webp" srcset="assets/img/work/jsad-7-720.webp 720w, assets/img/work/jsad-7.webp 1080w" sizes="(max-width: 800px) 74vw, 52vh" alt="Carousel slide: We create contemporary spaces that feel grounded, peaceful, and balanced. No compromise." width="1080" height="1350" loading="lazy" decoding="async"></button></figure>
-    </div>
-  </article>
 
-  <article class="proj">
-    <div class="proj-info" data-reveal>
-      <span class="proj-n">02</span>
-      <h3>Rohit Jain <br>Design Studio</h3>
-      <p>Reel<br>What you see vs What we see</p>
-    </div>
-    <div class="rail" tabindex="0" aria-label="Rohit Jain Design Studio reel">
-          <figure class="rail-item r-916 is-video"><button type="button" class="rail-open" aria-label="Open reel: What you see vs What we see"><video muted loop playsinline preload="none" poster="assets/img/work/rj-reel-poster.webp" data-src="assets/video/rj-reel.mp4" width="720" height="1280" aria-label="Reel for Rohit Jain Design Studio: a living room, annotated to show the details an architect sees."></video></button></figure>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="proj-info" data-reveal>
-      <span class="proj-n">03</span>
-      <h3>Visualizations</h3>
-      <p>Renders, drawings<br>&amp; animation</p>
-      <div class="proj-ctrl">
-          <button type="button" class="rail-prev" aria-label="Previous"></button>
-          <button type="button" class="rail-next" aria-label="Next"></button>
-          <span class="proj-count" aria-hidden="true"></span>
+        <div class="reel-group" data-g="1">
+          <div class="reel-title">
+            <span class="reel-n">02</span>
+            <h3>Rohit Jain <br>Design Studio</h3>
+            <p>Reel<br>What you see vs What we see</p>
+          </div>
+          <figure class="reel-item r-916 is-video"><button type="button" class="reel-open" aria-label="Open reel: What you see vs What we see"><video muted loop playsinline preload="none" poster="assets/img/work/rj-reel-poster.webp" data-src="assets/video/rj-reel.mp4" width="720" height="1280" aria-label="Reel for Rohit Jain Design Studio: a living room, annotated to show the details an architect sees."></video></button></figure>
         </div>
-    </div>
-    <div class="rail" tabindex="0" aria-label="Visualizations, 3 pieces, scroll sideways">
-          <figure class="rail-item r-cc"><button type="button" class="rail-open" aria-label="Open render: Cultural center"><img src="assets/img/work/cultural-center.webp" srcset="assets/img/work/cultural-center-900.webp 900w, assets/img/work/cultural-center.webp 1600w" sizes="(max-width: 800px) 74vw, 50vh" alt="Render of a brick and concrete cultural center, a blossoming tree framed through its entrance." width="1600" height="2059" loading="lazy" decoding="async"></button><figcaption>Cultural center <i>Render</i></figcaption></figure>
-          <figure class="rail-item r-ga"><button type="button" class="rail-open" aria-label="Open drawing: Greenacre"><img src="assets/img/work/greenacre.webp" srcset="assets/img/work/greenacre-1100.webp 1100w, assets/img/work/greenacre.webp 2000w" sizes="(max-width: 800px) 88vw, 86vh" alt="Exploded axonometric drawing of a pocket park with a waterfall, trees and trellis canopies." width="2000" height="1466" loading="lazy" decoding="async"></button><figcaption>Greenacre <i>Axonometric</i></figcaption></figure>
-          <figure class="rail-item r-916 is-video"><button type="button" class="rail-open" aria-label="Open animation: Courtyard"><video muted loop playsinline preload="none" poster="assets/img/work/courtyard-poster.webp" data-src="assets/video/courtyard.mp4" width="720" height="1290" aria-label="Animated visualization of a planted concrete courtyard with light moving across it."></video></button><figcaption>Courtyard <i>Animation</i></figcaption></figure>
-    </div>
-  </article>
 
-  <p class="work-more" data-reveal><a href="#"><span>More work on Instagram</span><span class="arr" aria-hidden="true">→</span></a></p>
+        <div class="reel-group" data-g="2">
+          <div class="reel-title">
+            <span class="reel-n">03</span>
+            <h3>Visualizations</h3>
+            <p>Renders, drawings<br>&amp; animation</p>
+          </div>
+          <figure class="reel-item r-cc"><button type="button" class="reel-open" aria-label="Open render: Cultural center"><img loading="lazy" decoding="async" src="assets/img/work/cultural-center.webp" srcset="assets/img/work/cultural-center-900.webp 900w, assets/img/work/cultural-center.webp 1600w" sizes="(max-width: 800px) 72vw, 52vh" alt="Render of a brick and concrete cultural center, a blossoming tree framed through its entrance." width="1600" height="2059"></button><figcaption>Cultural center <i>Render</i></figcaption></figure>
+          <figure class="reel-item r-ga r-low"><button type="button" class="reel-open" aria-label="Open drawing: Greenacre"><img loading="lazy" decoding="async" src="assets/img/work/greenacre.webp" srcset="assets/img/work/greenacre-1100.webp 1100w, assets/img/work/greenacre.webp 2000w" sizes="(max-width: 800px) 90vw, 76vh" alt="Exploded axonometric drawing of a pocket park with a waterfall, trees and trellis canopies." width="2000" height="1466"></button><figcaption>Greenacre <i>Axonometric</i></figcaption></figure>
+          <figure class="reel-item r-916 is-video"><button type="button" class="reel-open" aria-label="Open animation: Courtyard"><video muted loop playsinline preload="none" poster="assets/img/work/courtyard-poster.webp" data-src="assets/video/courtyard.mp4" width="720" height="1290" aria-label="Animated visualization of a planted concrete courtyard with light moving across it."></video></button><figcaption>Courtyard <i>Animation</i></figcaption></figure>
+        </div>
+
+        <div class="reel-end">
+          <a class="reel-more" href="#"><span>More work on Instagram</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="reel-foot" aria-hidden="true">
+      <span class="reel-hint">Scroll</span>
+      <span class="reel-bar"><i class="sl"></i></span>
+    </div>
+  </div>
 </section>
 
 <!-- ============ PROCESS — frame 14 ============ -->
@@ -299,13 +292,17 @@
     <p class="eyebrow" data-reveal>Our process</p>
     <h2 class="h2" data-split>Built around your busy schedule.</h2>
     <p class="sub" data-reveal>Working with us is easy &amp; low-effort for you.</p>
-    <ol class="steps">
-      <li class="step" data-reveal><span class="step-n">01</span><p class="step-t">We understand your work</p><span class="pill">One-time</span></li>
-      <li class="step" data-reveal><span class="step-n">02</span><p class="step-t">You share your material</p><span class="pill">One-time</span></li>
-      <li class="step" data-reveal><span class="step-n">03</span><p class="step-t">We build your visibility plan</p><span class="pill">Monthly</span></li>
-      <li class="step" data-reveal><span class="step-n">04</span><p class="step-t">We work on your profiles</p><span class="pill">Daily</span></li>
-      <li class="step" data-reveal><span class="step-n">05</span><p class="step-t">You have a presence, while you focus on designing</p><span class="pill fill">Always</span></li>
-    </ol>
+
+    <div class="steps-wrap">
+      <div class="steps-line" aria-hidden="true"><i></i></div>
+      <ol class="steps">
+        <li class="step" style="--i:0"><span class="step-dot" aria-hidden="true"></span><span class="step-n">01</span><p class="step-t">We understand your work</p><span class="pill">One-time</span></li>
+        <li class="step" style="--i:1"><span class="step-dot" aria-hidden="true"></span><span class="step-n">02</span><p class="step-t">You share your material</p><span class="pill">One-time</span></li>
+        <li class="step" style="--i:2"><span class="step-dot" aria-hidden="true"></span><span class="step-n">03</span><p class="step-t">We build your visibility plan</p><span class="pill">Monthly</span></li>
+        <li class="step" style="--i:3"><span class="step-dot" aria-hidden="true"></span><span class="step-n">04</span><p class="step-t">We work on your profiles</p><span class="pill">Daily</span></li>
+        <li class="step" style="--i:4"><span class="step-dot" aria-hidden="true"></span><span class="step-n">05</span><p class="step-t">You have a presence, while you focus on designing</p><span class="pill fill">Always</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -365,17 +362,26 @@
 </section>
 
 <!-- ============ BOOK A CALL ============ -->
-<section class="finale" id="contact">
-  <div class="hf-fix">
-    <div class="hf-render"><picture>
-      <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
-      <img src="assets/img/hero-1920.jpg" alt="" width="2688" height="1512" loading="lazy" decoding="async">
-    </picture></div>
-    <div class="finale-shade"></div>
-    <div class="finale-inner">
-      <h2 class="finale-title">Let's make your work visible.</h2>
-      <div class="finale-cta">
-        <a class="btn btn-light" href="mailto:hello@slatestudio.in"><span class="btn-label"><span data-label="Book a call">Book a call</span></span><span class="btn-ico" aria-hidden="true"></span></a>
+<section class="finale" data-sl="cover">
+  <span class="finale-anchor" id="contact"></span>
+  <div class="finale-dark" aria-hidden="true"></div>
+  <div class="finale-pin">
+    <div class="finale-layer is-ink" aria-hidden="true">
+      <div>
+        <p class="finale-title" data-split>Let's make your work visible.</p>
+        <div class="finale-cta" data-reveal><span class="btn"><span class="btn-label"><span data-label="Book a call">Book a call</span></span><span class="btn-ico"></span></span></div>
+      </div>
+    </div>
+    <div class="finale-media sl">
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2688.webp 2688w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw">
+        <img src="assets/img/hero-1920.jpg" alt="" width="2688" height="1512" class="sl" loading="lazy" decoding="async">
+      </picture>
+      <div class="finale-layer">
+        <div>
+          <h2 class="finale-title" data-split>Let's make your work visible.</h2>
+          <div class="finale-cta" data-reveal><a class="btn btn-light" href="mailto:hello@slatestudio.in"><span class="btn-label"><span data-label="Book a call">Book a call</span></span><span class="btn-ico" aria-hidden="true"></span></a></div>
+        </div>
       </div>
     </div>
   </div>
