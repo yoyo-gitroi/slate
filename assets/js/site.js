@@ -39,15 +39,17 @@
   function initIntro() {
     const ready = () => { root.classList.add('is-ready'); root.classList.remove('is-loading'); };
     if (reduce) { ready(); return; }
-    const img = $('.hero-render-img img');
     const started = performance.now();
-    const imgReady = new Promise((res) => {
+    // loaded and decoded, so an image is never caught mid-arrival
+    const whenDrawn = (img) => new Promise((res) => {
       if (!img || (img.complete && img.naturalWidth)) res();
       else { img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true }); }
     }).then(() => (img && img.decode ? img.decode().catch(() => {}) : null));
+    // the render, and the plan and drawing behind it: all three take part in the first scroll
+    const pictures = $$('.hero-render-img img, .hero-plan img, .hero-sketch img').map(whenDrawn);
     const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     const cap = new Promise((res) => setTimeout(res, 3200));
-    Promise.race([Promise.all([imgReady, fonts]), cap])
+    Promise.race([Promise.all(pictures.concat(fonts)), cap])
       .then(() => setTimeout(ready, Math.max(0, 1150 - (performance.now() - started))));
   }
 

@@ -69,13 +69,11 @@
 
       <!-- paper: plan, then sketch -->
       <div class="hero-paper">
-        <div class="wipe hp sl"><div class="wipe-in hp-in sl">
-          <div class="hero-plan"><div class="hero-plan-in sl">
-            <picture>
-              <source type="image/webp" srcset="assets/img/plan-1000.webp 1000w, assets/img/plan-1600.webp 1600w, assets/img/plan-2400.webp 2400w" sizes="(max-width: 800px) 112vw, 60vw">
-              <img src="assets/img/plan-1600.jpg" alt="Top view of the same house, rendered in black and white with long shadows." width="2400" height="1273" decoding="async">
-            </picture>
-          </div></div>
+        <div class="hero-plan"><div class="hero-plan-in sl">
+          <picture>
+            <source type="image/webp" srcset="assets/img/plan-1000.webp 1000w, assets/img/plan-1600.webp 1600w, assets/img/plan-2400.webp 2400w" sizes="(max-width: 800px) 112vw, 60vw">
+            <img src="assets/img/plan-1600.jpg" alt="Top view of the same house, rendered in black and white with long shadows." width="2400" height="1273" decoding="async">
+          </picture>
         </div></div>
         <div class="wipe hs sl"><div class="wipe-in hs-in sl">
           <div class="hero-sketch sl">
@@ -85,6 +83,11 @@
             </picture>
           </div>
         </div></div>
+      </div>
+
+      <!-- frame counter, ink copy: on the paper, under the render -->
+      <div class="hero-meta hero-meta-ink sl" aria-hidden="true">
+        <span class="hero-count"><b><i class="sl">01<br>02<br>03<br>04<br>05</i></b><em></em>05</span>
       </div>
 
       <!-- render: folds to half, leaves, and returns over the drawing -->
@@ -100,6 +103,11 @@
           <span class="ht-sm"><span>We bring you</span></span>
           <span class="ht-lg"><span>Visibility</span></span>
         </h1>
+        <!-- frame counter, white copy: part of the render, cut off with it -->
+        <div class="hero-meta" aria-hidden="true">
+          <span class="hero-count"><b><i class="sl">01<br>02<br>03<br>04<br>05</i></b><em></em>05</span>
+          <span class="hero-scroll sl">Scroll<i></i></span>
+        </div>
       </div></div>
 
       <div class="hero-seam sl" aria-hidden="true"></div>
@@ -116,11 +124,6 @@
         <p class="he-sm">Because</p>
         <p class="he-lg">Visibility Is Recognition</p>
         <p class="he-cta"><a class="bracket" href="#contact">[ Book a call ]</a></p>
-      </div>
-
-      <div class="hero-meta sl" aria-hidden="true">
-        <span class="hero-count"><b><i class="sl">01<br>02<br>03<br>04<br>05</i></b><em></em>05</span>
-        <span class="hero-scroll sl">Scroll<i></i></span>
       </div>
 
       <div class="hero-dim sl" aria-hidden="true"></div>

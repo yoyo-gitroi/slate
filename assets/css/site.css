@@ -201,6 +201,8 @@ main{position:relative;z-index:2;background:var(--paper)}
    stays put while its edge travels. Transforms only, so it stays smooth. */
 .wipe{position:absolute;inset:0;overflow:hidden}
 .wipe-in{position:absolute;inset:0}
+/* the drawing's sheet is opaque, so it simply covers the plan as it slides in */
+.hs-in{background:var(--paper)}
 .hr{z-index:3}
 .hero-render-img picture,.hero-sketch picture{display:block;width:100%;height:100%}
 .hero-render-img img,.hero-sketch img{width:100%;height:100%;object-fit:cover;object-position:var(--hx) 50%}
@@ -219,7 +221,9 @@ main{position:relative;z-index:2;background:var(--paper)}
 .ht-sm{font-weight:300;font-size:clamp(15px,1.85vw,30px);letter-spacing:.03em;line-height:1.35;padding-left:.12em}
 .ht-lg{font-weight:700;font-size:clamp(54px,8vw,142px);letter-spacing:-.025em;line-height:1.02;padding-bottom:.02em}
 
-.hero-seam{position:absolute;z-index:4;left:0;top:0;width:1px;height:100%;background:var(--ink);opacity:0;pointer-events:none}
+/* the hairline that travels with the drawing's edge: a full-size carrier, so it moves by the same percentages */
+.hero-seam{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none}
+.hero-seam::before{content:"";position:absolute;left:0;top:17%;bottom:15%;width:1px;background:linear-gradient(to bottom,rgba(19,19,19,0),var(--ink) 24%,var(--ink) 76%,rgba(19,19,19,0))}
 
 .hero-caps{position:absolute;z-index:5;left:78.5%;top:50%;width:calc(21.5% - var(--pad));pointer-events:none}
 .cap{position:absolute;left:0;top:0;translate:0 -50%;white-space:nowrap}
@@ -239,6 +243,9 @@ main{position:relative;z-index:2;background:var(--paper)}
 
 .hero-meta{position:absolute;z-index:6;left:var(--pad);bottom:calc(var(--chrome) + 4.4vh);display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#fff;transition:opacity .9s var(--ease) 1.5s}
 .js:not(.is-ready) .hero-meta{opacity:0;transition:none}
+/* two copies of the counter: a white one that belongs to the render and is cut off with it,
+   and an ink one on the paper underneath. The fold's edge splits them, so the colour never flips. */
+.hero-meta-ink{z-index:2;color:var(--ink)}
 .hero-count{display:inline-flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
 .hero-count b{display:inline-block;height:1.4em;min-width:1.5em;overflow:hidden;font-weight:600;line-height:1.4}
 .hero-count b i{display:block;font-style:normal}
@@ -250,49 +257,55 @@ main{position:relative;z-index:2;background:var(--paper)}
 
 .hero-dim{position:absolute;inset:0;z-index:20;background:#000;opacity:0;pointer-events:none}
 
-/* ---- the sequence, as a share of the section's scroll ---- */
+/* ---- the sequence, as a share of the section's scroll ----
+   Rules that keep it steady:
+   - a wipe is two elements moving in opposite directions. Both animate
+     transform and nothing else, with the same keyframes, so the browser
+     moves them in the same step and the picture between them cannot shake;
+   - anything that is not transform or opacity (visibility, colour, radius)
+     lives in its own animation, never mixed into a moving one;
+   - nothing jumps: every value is reached by travelling to it. */
 .hr.sl{animation-name:hr}
 .hr-in.sl{animation-name:hr-in}
 .hero-title.sl{animation-name:h-title}
 .hero-plan-in.sl{animation-name:h-plan;transform-origin:50% 50%}
-.hp.sl{animation-name:hp}
-.hp-in.sl{animation-name:hp-in}
 .hs.sl{animation-name:hs}
 .hs-in.sl{animation-name:hs-in}
 .hero-sketch.sl{animation-name:h-sketch}
-.hero-seam.sl{animation-name:h-seam}
+.hero-seam.sl{animation-name:seam-x,seam-o}
 .cap-2.sl{animation-name:cap-2}
 .cap-3.sl{animation-name:cap-3}
 .cap-4.sl{animation-name:cap-4}
-.hero-end.sl{animation-name:h-end}
-.hero-meta.sl{animation-name:h-meta}
+.hero-end.sl{animation-name:h-end,h-end-v}
 .hero-count i.sl{animation-name:h-count}
 .hero-scroll.sl{animation-name:h-hint}
-.hero-stage.sl{animation-name:h-recede}
+.hero-stage.sl{animation-name:h-recede,h-recede-r}
 .hero-dim.sl{animation-name:h-dim}
 
 /* render: folds to the left half, leaves, then returns from the left over the drawing */
-@keyframes hr{0%,1.6%{transform:translateX(0);animation-timing-function:ease-in-out}17.6%,21.6%{transform:translateX(-50%);animation-timing-function:ease-in-out}36.8%,63.6%{transform:translateX(-100%);animation-timing-function:ease-in-out}75.2%,100%{transform:translateX(0)}}
-@keyframes hr-in{0%,1.6%{transform:translateX(0);animation-timing-function:ease-in-out}17.6%,21.6%{transform:translateX(50%);animation-timing-function:ease-in-out}36.8%,63.6%{transform:translateX(100%);animation-timing-function:ease-in-out}75.2%,100%{transform:translateX(0)}}
+@keyframes hr{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateX(-50%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%,60.8%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateX(0)}}
+@keyframes hr-in{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateX(50%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%,60.8%{transform:translateX(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateX(0)}}
 @keyframes h-title{0%,37.12%{opacity:1}37.2%,100%{opacity:0}}
-@keyframes h-plan{0%,1.6%{transform:translateX(7%) scale(1.16);animation-timing-function:ease-out}17.6%,21.6%{transform:translateX(0%) scale(1.07);animation-timing-function:ease-out}40%,100%{transform:translateX(0%) scale(1)}}
-/* plan → drawing: one edge sweeps right to left, plan on its left, drawing on its right */
-@keyframes hp{0%,40.72%{transform:translateX(0);visibility:visible}40.8%{transform:translateX(-12%);visibility:visible;animation-timing-function:ease-in-out}54.4%{transform:translateX(-94%);visibility:visible}54.8%,100%{transform:translateX(-100%);visibility:hidden}}
-@keyframes hp-in{0%,40.72%{transform:translateX(0)}40.8%{transform:translateX(12%);animation-timing-function:ease-in-out}54.4%{transform:translateX(94%)}54.8%,100%{transform:translateX(100%)}}
-@keyframes hs{0%,40.32%{transform:translateX(100%);visibility:hidden}40.4%{transform:translateX(100%);visibility:visible}40.8%{transform:translateX(88%);visibility:visible;animation-timing-function:ease-in-out}54.4%{transform:translateX(6%);visibility:visible}54.8%,100%{transform:translateX(0%);visibility:visible}}
-@keyframes hs-in{0%,40.4%{transform:translateX(-100%)}40.8%{transform:translateX(-88%);animation-timing-function:ease-in-out}54.4%{transform:translateX(-6%)}54.8%,100%{transform:translateX(0%)}}
-@keyframes h-seam{0%,40.8%{opacity:0;transform:translateX(88vw);animation-timing-function:ease-in-out}42.4%,52.8%{opacity:.85}54.4%,100%{opacity:0;transform:translateX(6vw)}}
+@keyframes h-plan{0%{transform:translateX(7%) scale(1.16);animation-timing-function:ease-out}16.8%,20.8%{transform:translateX(0%) scale(1.07);animation-timing-function:ease-out}38.4%,100%{transform:translateX(0%) scale(1)}}
+/* plan → drawing: the drawing's sheet slides in from the right over the plan.
+   It waits with its blank right margin already in place, so there is no pop when it starts. */
+@keyframes hs{0%,37.6%{transform:translateX(80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.4%,100%{transform:translateX(0%)}}
+@keyframes hs-in{0%,37.6%{transform:translateX(-80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.4%,100%{transform:translateX(0%)}}
+@keyframes seam-x{0%,37.6%{transform:translateX(80%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}54.4%,100%{transform:translateX(0%)}}
+@keyframes seam-o{0%,38.8%{opacity:0}40.4%,49.6%{opacity:.7}52%,100%{opacity:0}}
 /* the drawing is held at reading size (script supplies the numbers), then grows into place */
-@keyframes h-sketch{0%,58.4%{transform:translate(var(--sk-x,0px),var(--sk-y,0px)) scale(var(--sk-k,1));animation-timing-function:ease-in-out}65.2%,100%{transform:translate(0px,0px) scale(1)}}
-@keyframes cap-2{0%,9.6%{opacity:0;transform:translateY(22px)}13.6%,26.4%{opacity:1;transform:translateY(0)}28.8%,100%{opacity:0;transform:translateY(-16px)}}
-@keyframes cap-3{0%,29.6%{opacity:0;transform:translateY(22px)}33.6%,44.8%{opacity:1;transform:translateY(0)}47.2%,100%{opacity:0;transform:translateY(-16px)}}
-@keyframes cap-4{0%,48%{opacity:0;transform:translateY(22px)}52%,57.2%{opacity:1;transform:translateY(0)}59.2%,100%{opacity:0;transform:translateY(-16px)}}
-@keyframes h-end{0%,72.8%{opacity:0;visibility:hidden;transform:translateY(26px)}76.8%,100%{opacity:1;visibility:visible;transform:translateY(0)}}
-@keyframes h-count{0%,9.52%{transform:translateY(0)}9.6%,29.52%{transform:translateY(-20%)}29.6%,47.92%{transform:translateY(-40%)}48%,68.72%{transform:translateY(-60%)}68.8%,100%{transform:translateY(-80%)}}
-@keyframes h-meta{0%,32.72%{color:#fff}32.8%,68.72%{color:#131313}68.8%,100%{color:#fff}}
-@keyframes h-hint{0%{opacity:1}1.2%,100%{opacity:0}}
+@keyframes h-sketch{0%,55.2%{transform:translate(var(--sk-x,0px),var(--sk-y,0px)) scale(var(--sk-k,1));animation-timing-function:cubic-bezier(.4,.25,.6,.75)}62.4%,100%{transform:translate(0px,0px) scale(1)}}
+@keyframes cap-2{0%,8%{opacity:0;transform:translateY(22px)}12%,25.2%{opacity:1;transform:translateY(0)}27.6%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes cap-3{0%,28.4%{opacity:0;transform:translateY(22px)}32.4%,43.6%{opacity:1;transform:translateY(0)}46%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes cap-4{0%,46.8%{opacity:0;transform:translateY(22px)}50.4%,55.6%{opacity:1;transform:translateY(0)}57.6%,100%{opacity:0;transform:translateY(-16px)}}
+@keyframes h-end{0%,71.2%{opacity:0;transform:translateY(26px)}75.2%,100%{opacity:1;transform:translateY(0)}}
+@keyframes h-end-v{0%,71.12%{visibility:hidden}71.2%,100%{visibility:visible}}
+/* the counter rolls to the next number rather than snapping */
+@keyframes h-count{0%,7.6%{transform:translateY(0);animation-timing-function:ease-in-out}9.6%,28%{transform:translateY(-20%);animation-timing-function:ease-in-out}30%,46.4%{transform:translateY(-40%);animation-timing-function:ease-in-out}48.4%,70.8%{transform:translateY(-60%);animation-timing-function:ease-in-out}72.8%,100%{transform:translateY(-80%)}}
+@keyframes h-hint{0%{opacity:1}2%,100%{opacity:0}}
 /* the next section slides over while the image falls back */
-@keyframes h-recede{0%,80%{transform:translateY(0%) scale(1);border-radius:0px}100%{transform:translateY(-2.5%) scale(.93);border-radius:30px}}
+@keyframes h-recede{0%,80%{transform:translateY(0%) scale(1)}100%{transform:translateY(-2.5%) scale(.93)}}
+@keyframes h-recede-r{0%,80%{border-radius:0px}100%{border-radius:30px}}
 @keyframes h-dim{0%,80%{opacity:0}100%{opacity:.5}}
 
 /* phones, and tall narrow screens such as a tablet held upright: the fold is top over bottom */
@@ -309,23 +322,22 @@ main{position:relative;z-index:2;background:var(--paper)}
   .he-cta{text-align:left}
   .hero-scroll{display:none}
   .hero-seam{display:none}
+  /* the counter sits where the fold passes at once, so one copy that changes colour is enough here */
+  .hr-in .hero-meta{display:none}
+  .hero-meta-ink{z-index:6}
+  .hero-meta-ink.sl{animation-name:h-meta-n}
   .hr.sl{animation-name:hr-n}
   .hr-in.sl{animation-name:hr-in-n}
   .hero-plan-in.sl{animation-name:h-plan-n}
-  .hp.sl{animation-name:hp-n}
-  .hp-in.sl{animation-name:hp-in-n}
   .hs.sl{animation-name:hs-n}
   .hs-in.sl{animation-name:hs-in-n}
-  .hero-meta.sl{animation-name:h-meta-n}
 }
-@keyframes hr-n{0%,1.6%{transform:translateY(0);animation-timing-function:ease-in-out}17.6%,21.6%{transform:translateY(-52%);animation-timing-function:ease-in-out}36.8%,63.6%{transform:translateY(-100%);animation-timing-function:ease-in-out}75.2%,100%{transform:translateY(0)}}
-@keyframes hr-in-n{0%,1.6%{transform:translateY(0);animation-timing-function:ease-in-out}17.6%,21.6%{transform:translateY(45%);animation-timing-function:ease-in-out}36.8%{transform:translateY(86%)}37.2%,63.6%{transform:translateY(100%);animation-timing-function:ease-in-out}75.2%,100%{transform:translateY(0)}}
-@keyframes h-plan-n{0%,1.6%{transform:translateY(26%) scale(1.12);animation-timing-function:ease-out}17.6%,21.6%{transform:translateY(18%) scale(1.06);animation-timing-function:ease-in-out}36.8%,100%{transform:translateY(0%) scale(1)}}
-@keyframes hp-n{0%,40.8%{transform:translateX(0);visibility:visible;animation-timing-function:ease-in-out}54.4%{transform:translateX(-100%);visibility:visible}54.8%,100%{transform:translateX(-100%);visibility:hidden}}
-@keyframes hp-in-n{0%,40.8%{transform:translateX(0);animation-timing-function:ease-in-out}54.4%,100%{transform:translateX(100%)}}
-@keyframes hs-n{0%,40.32%{transform:translateX(100%);visibility:hidden}40.4%,40.8%{transform:translateX(100%);visibility:visible;animation-timing-function:ease-in-out}54.4%,100%{transform:translateX(0%);visibility:visible}}
-@keyframes hs-in-n{0%,40.8%{transform:translateX(-100%);animation-timing-function:ease-in-out}54.4%,100%{transform:translateX(0%)}}
-@keyframes h-meta-n{0%,3.92%{color:#fff}4%,69.52%{color:#131313}69.6%,100%{color:#fff}}
+@keyframes hr-n{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateY(-52%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%,60.8%{transform:translateY(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateY(0)}}
+@keyframes hr-in-n{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}16.8%,20.8%{transform:translateY(45%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}36.8%{transform:translateY(86%);animation-timing-function:linear}46.4%,60.8%{transform:translateY(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}73.6%,100%{transform:translateY(0)}}
+@keyframes h-plan-n{0%{transform:translateY(26%) scale(1.12);animation-timing-function:ease-out}16.8%,20.8%{transform:translateY(18%) scale(1.06);animation-timing-function:ease-in-out}36.8%,100%{transform:translateY(0%) scale(1)}}
+@keyframes hs-n{0%,38.4%{transform:translateX(100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}52.8%,100%{transform:translateX(0%)}}
+@keyframes hs-in-n{0%,38.4%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.4,.25,.6,.75)}52.8%,100%{transform:translateX(0%)}}
+@keyframes h-meta-n{0%,2%{color:#fff}3.2%,71.2%{color:#131313}72.4%,100%{color:#fff}}
 
 /* ==========================================================================
    PROBLEM → SOLUTION  (frames 6–10)
