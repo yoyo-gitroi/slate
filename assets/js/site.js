@@ -116,9 +116,9 @@
       const ox = (W - dw) * hx, oy = (H - dh) * 0.5;
       const bw = (IMG.x1 - IMG.x0) * dw, bh = (IMG.y1 - IMG.y0) * dh;
       const lx = IMG.x0 * dw + bw / 2, ly = IMG.y0 * dh + bh / 2; // building centre, in the image
-      const tw = narrow ? W * 0.9 : Math.min(W * 0.58, 1200);     // width it should read at
+      const tw = narrow ? W * 0.9 : Math.min(W * 0.58, H * 0.93, 1200); // width it should read at
       const tcx = narrow ? W * 0.5 : W * 0.43;
-      const tcy = narrow ? H * 0.42 : H * 0.52;
+      const tcy = narrow ? H * 0.42 : H * 0.44; // lifted to leave the headline a clear band below
       // give the drawing the whole cover-fitted frame, not a cropped window, so it can shrink whole
       sketch.style.left = ox + 'px';
       sketch.style.top = oy + 'px';
@@ -139,7 +139,7 @@
     const ps = $('.ps');
     const un = $('.ps-un');
     const is = $('.ps-is');
-    const solution = $('.ps-solution');
+    const solution = $('.ps-step-para .ps-para'); // the first thing the solution shows
     if (!ps || !un || !is || !solution || isStatic) return;
 
     // widths in em, so the swap animates and still scales with the type
@@ -169,10 +169,10 @@
     addEventListener('resize', framed(syncHead), { passive: true });
 
     if (!hasIO) { ps.classList.add('is-solved'); return; }
-    // solved once the solution has risen past the lower quarter of the screen
+    // solved as the paragraph rises into the lower part of the screen
     new IntersectionObserver(([e]) => {
       ps.classList.toggle('is-solved', e.isIntersecting || e.boundingClientRect.top < 0);
-    }, { rootMargin: '0px 0px -26% 0px' }).observe(solution);
+    }, { rootMargin: '0px 0px -18% 0px' }).observe(solution);
   }
 
   /* ---------- one item at a time lights up as it crosses a line on screen ---------- */
@@ -240,26 +240,38 @@
     addEventListener('load', size);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
 
-    // which client is on screen
-    const groups = $$('.reel-group');
-    const index = $$('.work-index li');
-    if (hasIO && index.length) {
-      const io = new IntersectionObserver(() => {
-        // the last client whose title has passed the middle of the screen
-        const line = innerWidth * 0.55;
-        let n = 0;
-        groups.forEach((g, i) => { if (g.getBoundingClientRect().left < line) n = i; });
-        index.forEach((li, i) => li.classList.toggle('is-on', i === n));
-      }, { rootMargin: '0px -45% 0px -55%' });
-      groups.concat($$('.reel-end')).forEach((g) => io.observe(g));
-    }
-
     // arrow keys nudge the page, which moves the reel
     reel.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       if (innerWidth <= 800) return;
       e.preventDefault();
       scrollBy({ top: innerHeight * 0.5 * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- a carousel shown as one cover: its slides play in place on hover ---------- */
+  function initStacks() {
+    const canHover = matchMedia('(hover: hover)').matches;
+    $$('.is-stack').forEach((fig) => {
+      const btn = $('.reel-open', fig);
+      const slides = $$('img', btn);
+      const count = $('.stack-n', fig);
+      let at = 0;
+      let timer = null;
+      const show = (k) => {
+        at = (k + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-on', i === at));
+        if (count) count.textContent = at + 1;
+        btn.dataset.at = at; // the lightbox opens on the slide being shown
+      };
+      if (!canHover || reduce || slides.length < 2) return;
+      // a short beat before the first change, so a quick click still opens on the cover
+      const tick = () => { show(at + 1); timer = setTimeout(tick, 1400); };
+      const stop = () => { clearTimeout(timer); timer = null; };
+      fig.addEventListener('mouseenter', () => { if (!timer) timer = setTimeout(tick, 650); });
+      fig.addEventListener('mouseleave', () => { stop(); show(0); });
+      // opening the lightbox holds the cover on the slide it opened from
+      btn.addEventListener('click', stop);
     });
   }
 
@@ -348,46 +360,55 @@
     if (!lb || typeof lb.showModal !== 'function') return;
     const stage = $('.lb-stage', lb);
     const cap = $('.lb-cap', lb);
-    const openers = $$('.reel-open');
+    // one entry per picture or film; a carousel cover contributes all of its slides
+    const entries = [];
+    $$('.reel-open').forEach((btn) => {
+      const media = $$('img, video', btn);
+      media.forEach((el, i) => entries.push({ btn, el, i, n: media.length }));
+    });
     let index = 0;
 
-    const label = (btn) => {
-      const fig = btn.closest('.reel-item');
-      const group = btn.closest('.reel-group');
-      const title = $('h3', group).textContent.replace(/\s+/g, ' ').trim();
+    const label = (entry) => {
+      const fig = entry.btn.closest('.reel-item');
+      const group = entry.btn.closest('.reel-group');
+      const client = group ? group.dataset.client || '' : '';
       const fc = $('figcaption', fig);
       const detail = fc ? fc.textContent.replace(/\s+/g, ' ').trim() : '';
-      const inGroup = $$('.reel-open', group);
-      const count = inGroup.length > 1 && !fc ? `${inGroup.indexOf(btn) + 1} / ${inGroup.length}` : '';
-      return [title, detail, count].filter(Boolean).join(' · ');
+      const count = entry.n > 1 ? `${entry.i + 1} / ${entry.n}` : '';
+      return [client, detail, count].filter(Boolean).join(' · ');
     };
 
     const render = () => {
-      const btn = openers[index];
-      const img = $('img', btn);
-      const vid = $('video', btn);
+      const entry = entries[index];
+      const src = entry.el;
       stage.textContent = '';
-      if (img) {
+      if (src.tagName === 'IMG') {
         const el = new Image();
-        el.alt = img.alt;
-        const set = img.dataset.srcset || img.getAttribute('srcset') || '';
+        el.alt = src.alt;
+        const set = src.getAttribute('srcset') || '';
         const full = set.split(',').pop().trim().split(' ')[0];
-        el.src = full || img.dataset.src || img.currentSrc || img.src;
+        el.src = full || src.currentSrc || src.src;
         stage.appendChild(el);
-      } else if (vid) {
+      } else {
         const el = document.createElement('video');
-        el.src = vid.dataset.src || vid.currentSrc || vid.src;
-        el.poster = vid.poster;
+        el.src = src.dataset.src || src.currentSrc || src.src;
+        el.poster = src.poster;
         el.loop = true; el.muted = true; el.playsInline = true; el.controls = true; el.autoplay = true;
         stage.appendChild(el);
         el.play().catch(() => {});
       }
-      cap.textContent = label(btn);
+      cap.textContent = label(entry);
     };
 
-    const go = (d) => { index = (index + d + openers.length) % openers.length; render(); };
+    const go = (d) => { index = (index + d + entries.length) % entries.length; render(); };
 
-    openers.forEach((btn, i) => btn.addEventListener('click', () => { index = i; render(); lb.showModal(); }));
+    $$('.reel-open').forEach((btn) => btn.addEventListener('click', () => {
+      const at = +btn.dataset.at || 0;
+      index = entries.findIndex((e) => e.btn === btn && e.i === at);
+      if (index < 0) index = entries.findIndex((e) => e.btn === btn);
+      render();
+      lb.showModal();
+    }));
     $('.lb-x', lb).addEventListener('click', () => lb.close());
     $('.lb-prev', lb).addEventListener('click', () => go(-1));
     $('.lb-next', lb).addEventListener('click', () => go(1));
@@ -405,6 +426,7 @@
   initProblem();
   spotlight($$('.svc-row'), '-54% 0px -46% 0px', 'is-active');
   initWork();
+  initStacks();
   initScrollLink();
   initNav();
   initMenu();
